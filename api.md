@@ -252,7 +252,16 @@ Methods:
 Types:
 
 ```python
-from chunkify.types import Project, ProjectListResponse
+from chunkify.types import (
+    PlayerAppearance,
+    PlayerAppearanceParams,
+    PlayerControl,
+    PlayerPalette,
+    PlayerPaletteParams,
+    PlayerThemeMode,
+    Project,
+    ProjectListResponse,
+)
 ```
 
 Methods:
@@ -434,6 +443,7 @@ from chunkify.types import (
     UploadMultipartPartParams,
     UploadMultipartSession,
     UploadMultipartSignedPart,
+    UploadCompleteResponse,
 )
 ```
 
@@ -443,7 +453,7 @@ Methods:
 - <code title="get /uploads/{uploadId}">client.uploads.<a href="./src/chunkify/resources/uploads.py">retrieve</a>(upload_id) -> <a href="./src/chunkify/types/upload.py">Upload</a></code>
 - <code title="get /uploads">client.uploads.<a href="./src/chunkify/resources/uploads.py">list</a>(\*\*<a href="src/chunkify/types/upload_list_params.py">params</a>) -> <a href="./src/chunkify/types/upload.py">SyncPaginatedResults[Upload]</a></code>
 - <code title="delete /uploads/{uploadId}">client.uploads.<a href="./src/chunkify/resources/uploads.py">delete</a>(upload_id) -> None</code>
-- <code title="post /uploads/completion/{token}">client.uploads.<a href="./src/chunkify/resources/uploads.py">complete</a>(token, \*\*<a href="src/chunkify/types/upload_complete_params.py">params</a>) -> None</code>
+- <code title="post /uploads/completion/{token}">client.uploads.<a href="./src/chunkify/resources/uploads.py">complete</a>(token, \*\*<a href="src/chunkify/types/upload_complete_params.py">params</a>) -> <a href="./src/chunkify/types/upload_complete_response.py">UploadCompleteResponse</a></code>
 
 # Webhooks
 

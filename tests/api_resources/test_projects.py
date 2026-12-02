@@ -114,10 +114,37 @@ class TestProjects:
                 "max_resolution": "1080p",
                 "min_resolution": "auto",
                 "path_template": "videos/{metadata.VideoID}",
-                "preview_enabled": True,
+                "public_playback": True,
             },
             default_workflow_id="x",
             name="name",
+            player_appearance={
+                "brand": {
+                    "image_url": "data:image/png;base64,iVBORw0KGgo...",
+                    "label": "Site",
+                    "link_url": "https://www.site.com",
+                },
+                "dark": {
+                    "accent": "#16a34a",
+                    "primary": "#ffffff",
+                    "secondary": "#00000000",
+                },
+                "hidden_controls": ["captions"],
+                "light": {
+                    "accent": "#16a34a",
+                    "primary": "#ffffff",
+                    "secondary": "#00000000",
+                },
+                "mode": "auto",
+                "watermark": {
+                    "image_url": "data:image/png;base64,iVBORw0KGgo...",
+                    "autohide": True,
+                    "offset": 0,
+                    "opacity": 0,
+                    "position": "top-left",
+                    "size": 1,
+                },
+            },
             storage_id="xxxx",
         )
         assert project is None
@@ -326,10 +353,37 @@ class TestAsyncProjects:
                 "max_resolution": "1080p",
                 "min_resolution": "auto",
                 "path_template": "videos/{metadata.VideoID}",
-                "preview_enabled": True,
+                "public_playback": True,
             },
             default_workflow_id="x",
             name="name",
+            player_appearance={
+                "brand": {
+                    "image_url": "data:image/png;base64,iVBORw0KGgo...",
+                    "label": "Site",
+                    "link_url": "https://www.site.com",
+                },
+                "dark": {
+                    "accent": "#16a34a",
+                    "primary": "#ffffff",
+                    "secondary": "#00000000",
+                },
+                "hidden_controls": ["captions"],
+                "light": {
+                    "accent": "#16a34a",
+                    "primary": "#ffffff",
+                    "secondary": "#00000000",
+                },
+                "mode": "auto",
+                "watermark": {
+                    "image_url": "data:image/png;base64,iVBORw0KGgo...",
+                    "autohide": True,
+                    "offset": 0,
+                    "opacity": 0,
+                    "position": "top-left",
+                    "size": 1,
+                },
+            },
             storage_id="xxxx",
         )
         assert project is None
