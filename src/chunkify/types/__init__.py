@@ -41,6 +41,7 @@ from .transcoding import Transcoding as Transcoding
 from .asset_poster import AssetPoster as AssetPoster
 from .asset_status import AssetStatus as AssetStatus
 from .notification import Notification as Notification
+from .player_brand import PlayerBrand as PlayerBrand
 from .asset_caption import AssetCaption as AssetCaption
 from .hls_av1_param import HlsAv1Param as HlsAv1Param
 from .job_format_id import JobFormatID as JobFormatID
@@ -70,6 +71,7 @@ from .workflow_origin import WorkflowOrigin as WorkflowOrigin
 from .workflow_static import WorkflowStatic as WorkflowStatic
 from .asset_transcript import AssetTranscript as AssetTranscript
 from .file_list_params import FileListParams as FileListParams
+from .player_watermark import PlayerWatermark as PlayerWatermark
 from .storage_chunkify import StorageChunkify as StorageChunkify
 from .storage_location import StorageLocation as StorageLocation
 from .thumbnail_format import ThumbnailFormat as ThumbnailFormat
@@ -87,6 +89,7 @@ from .metrics_usage_day import MetricsUsageDay as MetricsUsageDay
 from .player_appearance import PlayerAppearance as PlayerAppearance
 from .player_theme_mode import PlayerThemeMode as PlayerThemeMode
 from .transcoding_error import TranscodingError as TranscodingError
+from .upload_completion import UploadCompletion as UploadCompletion
 from .asset_action_input import AssetActionInput as AssetActionInput
 from .source_list_params import SourceListParams as SourceListParams
 from .storage_cloudflare import StorageCloudflare as StorageCloudflare
@@ -103,6 +106,7 @@ from .asset_output_status import AssetOutputStatus as AssetOutputStatus
 from .asset_update_params import AssetUpdateParams as AssetUpdateParams
 from .metric_usage_params import MetricUsageParams as MetricUsageParams
 from .metrics_storage_day import MetricsStorageDay as MetricsStorageDay
+from .player_brand_params import PlayerBrandParams as PlayerBrandParams
 from .token_create_params import TokenCreateParams as TokenCreateParams
 from .token_list_response import TokenListResponse as TokenListResponse
 from .transcoding_storage import TranscodingStorage as TranscodingStorage
@@ -160,6 +164,7 @@ from .workflow_update_params import WorkflowUpdateParams as WorkflowUpdateParams
 from .asset_timeline_previews import AssetTimelinePreviews as AssetTimelinePreviews
 from .asset_transcript_output import AssetTranscriptOutput as AssetTranscriptOutput
 from .metrics_asset_streaming import MetricsAssetStreaming as MetricsAssetStreaming
+from .player_watermark_params import PlayerWatermarkParams as PlayerWatermarkParams
 from .thumbnail_create_params import ThumbnailCreateParams as ThumbnailCreateParams
 from .thumbnail_delete_params import ThumbnailDeleteParams as ThumbnailDeleteParams
 from .transcoding_list_params import TranscodingListParams as TranscodingListParams
@@ -173,9 +178,11 @@ from .job_create_format_params import JobCreateFormatParams as JobCreateFormatPa
 from .metrics_usage_thumbnails import MetricsUsageThumbnails as MetricsUsageThumbnails
 from .notification_list_params import NotificationListParams as NotificationListParams
 from .player_appearance_params import PlayerAppearanceParams as PlayerAppearanceParams
+from .upload_complete_response import UploadCompleteResponse as UploadCompleteResponse
 from .upload_multipart_session import UploadMultipartSession as UploadMultipartSession
 from .workflow_thumbnail_range import WorkflowThumbnailRange as WorkflowThumbnailRange
 from .job_create_storage_params import JobCreateStorageParams as JobCreateStorageParams
+from .player_watermark_position import PlayerWatermarkPosition as PlayerWatermarkPosition
 from .storage_aws_create_params import StorageAwsCreateParams as StorageAwsCreateParams
 from .transcoding_create_params import TranscodingCreateParams as TranscodingCreateParams
 from .transcoding_delete_params import TranscodingDeleteParams as TranscodingDeleteParams
