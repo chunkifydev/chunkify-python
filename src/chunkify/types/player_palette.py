@@ -10,7 +10,10 @@ class PlayerPalette(BaseModel):
     """Accent specifies the colour of progress and active controls."""
 
     primary: str
-    """Primary specifies the colour of text and control icons."""
+    """Primary specifies the colour of control icons and text."""
 
     secondary: str
-    """Secondary specifies the colour of player buttons."""
+    """
+    Secondary specifies the background colour of player buttons. #00000000 makes the
+    buttons transparent.
+    """

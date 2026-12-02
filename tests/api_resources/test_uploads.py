@@ -11,6 +11,7 @@ from chunkify import Chunkify, AsyncChunkify
 from tests.utils import assert_matches_type
 from chunkify.types import (
     Upload,
+    UploadCompleteResponse,
 )
 from chunkify.pagination import SyncPaginatedResults, AsyncPaginatedResults
 
@@ -205,7 +206,7 @@ class TestUploads:
         upload = client.uploads.complete(
             token="token",
         )
-        assert upload is None
+        assert_matches_type(UploadCompleteResponse, upload, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -219,7 +220,7 @@ class TestUploads:
                 }
             ],
         )
-        assert upload is None
+        assert_matches_type(UploadCompleteResponse, upload, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -231,7 +232,7 @@ class TestUploads:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         upload = response.parse()
-        assert upload is None
+        assert_matches_type(UploadCompleteResponse, upload, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -243,7 +244,7 @@ class TestUploads:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             upload = response.parse()
-            assert upload is None
+            assert_matches_type(UploadCompleteResponse, upload, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -446,7 +447,7 @@ class TestAsyncUploads:
         upload = await async_client.uploads.complete(
             token="token",
         )
-        assert upload is None
+        assert_matches_type(UploadCompleteResponse, upload, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -460,7 +461,7 @@ class TestAsyncUploads:
                 }
             ],
         )
-        assert upload is None
+        assert_matches_type(UploadCompleteResponse, upload, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -472,7 +473,7 @@ class TestAsyncUploads:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         upload = await response.parse()
-        assert upload is None
+        assert_matches_type(UploadCompleteResponse, upload, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -484,7 +485,7 @@ class TestAsyncUploads:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             upload = await response.parse()
-            assert upload is None
+            assert_matches_type(UploadCompleteResponse, upload, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

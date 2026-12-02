@@ -207,7 +207,7 @@ class ConnectionsResource(SyncAPIResource):
               infrastructure.
 
           default_for_dashboard: DefaultForDashboard selects this ready connection for Chunkify dashboard
-              players, public previews, the playground and newly generated snippets. Requires
+              players, public previews, the Player page and newly generated snippets. Requires
               a public ingest key. Setting true replaces the previous default atomically.
               Setting false disables dashboard tracking if no default remains; another
               connection is not selected automatically. Existing external players keep their
@@ -528,7 +528,7 @@ class AsyncConnectionsResource(AsyncAPIResource):
               infrastructure.
 
           default_for_dashboard: DefaultForDashboard selects this ready connection for Chunkify dashboard
-              players, public previews, the playground and newly generated snippets. Requires
+              players, public previews, the Player page and newly generated snippets. Requires
               a public ingest key. Setting true replaces the previous default atomically.
               Setting false disables dashboard tracking if no default remains; another
               connection is not selected automatically. Existing external players keep their

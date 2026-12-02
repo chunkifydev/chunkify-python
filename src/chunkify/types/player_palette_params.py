@@ -9,10 +9,18 @@ __all__ = ["PlayerPaletteParams"]
 
 class PlayerPaletteParams(TypedDict, total=False):
     accent: Required[str]
-    """Accent specifies the colour of progress and active controls, as #rrggbb."""
+    """
+    Accent specifies the colour of progress and active controls, as #rrggbb or
+    #rrggbbaa.
+    """
 
     primary: Required[str]
-    """Primary specifies the colour of text and control icons, as #rrggbb."""
+    """
+    Primary specifies the colour of control icons and text, as #rrggbb or #rrggbbaa.
+    """
 
     secondary: Required[str]
-    """Secondary specifies the colour of player buttons, as #rrggbb."""
+    """
+    Secondary specifies the background colour of player buttons, as #rrggbb or
+    #rrggbbaa. Use #00000000 for transparent buttons.
+    """
