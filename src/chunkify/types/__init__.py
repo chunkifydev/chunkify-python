@@ -173,6 +173,7 @@ from .job_create_format_params import JobCreateFormatParams as JobCreateFormatPa
 from .metrics_usage_thumbnails import MetricsUsageThumbnails as MetricsUsageThumbnails
 from .notification_list_params import NotificationListParams as NotificationListParams
 from .player_appearance_params import PlayerAppearanceParams as PlayerAppearanceParams
+from .upload_complete_response import UploadCompleteResponse as UploadCompleteResponse
 from .upload_multipart_session import UploadMultipartSession as UploadMultipartSession
 from .workflow_thumbnail_range import WorkflowThumbnailRange as WorkflowThumbnailRange
 from .job_create_storage_params import JobCreateStorageParams as JobCreateStorageParams
