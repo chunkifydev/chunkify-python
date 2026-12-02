@@ -255,10 +255,15 @@ Types:
 from chunkify.types import (
     PlayerAppearance,
     PlayerAppearanceParams,
+    PlayerBrand,
+    PlayerBrandParams,
     PlayerControl,
     PlayerPalette,
     PlayerPaletteParams,
     PlayerThemeMode,
+    PlayerWatermark,
+    PlayerWatermarkParams,
+    PlayerWatermarkPosition,
     Project,
     ProjectListResponse,
 )
@@ -439,6 +444,7 @@ Types:
 ```python
 from chunkify.types import (
     Upload,
+    UploadCompletion,
     UploadCreateStorageParams,
     UploadMultipartPartParams,
     UploadMultipartSession,
