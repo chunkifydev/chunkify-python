@@ -22,6 +22,7 @@ from .._wrappers import DataWrapper
 from ..pagination import SyncPaginatedResults, AsyncPaginatedResults
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.upload import Upload
+from ..types.upload_complete_response import UploadCompleteResponse
 from ..types.upload_create_storage_params import UploadCreateStorageParams
 from ..types.upload_multipart_part_params import UploadMultipartPartParams
 
@@ -303,16 +304,17 @@ class UploadsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
+    ) -> UploadCompleteResponse:
         """POST the returned completion_url before expires_at.
 
         Single-PUT Uploads send no
         body; multipart Uploads send every part number and storage ETag. Chunkify
         verifies the assembled object and atomically creates the Source and optional
         Asset. An Asset destination conflict returns 409 and fails the Upload without
-        committing Source, Asset, or usage changes. Valid retries return 204 without
-        duplicate side effects. Retry network errors, 429, and 5xx responses with
-        bounded backoff.
+        committing Source, Asset, or usage changes. Returns the completed Upload's id
+        with the created source_id and, when requested, asset_id. Valid retries return
+        the same response without duplicate side effects. Retry network errors, 429, and
+        5xx responses with bounded backoff.
 
         Args:
           parts: All uploaded parts in ascending part_number order, with the ETags returned by
@@ -328,7 +330,6 @@ class UploadsResource(SyncAPIResource):
         """
         if not token:
             raise ValueError(f"Expected a non-empty value for `token` but received {token!r}")
-        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return self._post(
             path_template("/uploads/completion/{token}", token=token),
             body=maybe_transform({"parts": parts}, upload_complete_params.UploadCompleteParams),
@@ -339,7 +340,7 @@ class UploadsResource(SyncAPIResource):
                 timeout=timeout,
                 security={},
             ),
-            cast_to=NoneType,
+            cast_to=UploadCompleteResponse,
         )
 
 
@@ -618,16 +619,17 @@ class AsyncUploadsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> None:
+    ) -> UploadCompleteResponse:
         """POST the returned completion_url before expires_at.
 
         Single-PUT Uploads send no
         body; multipart Uploads send every part number and storage ETag. Chunkify
         verifies the assembled object and atomically creates the Source and optional
         Asset. An Asset destination conflict returns 409 and fails the Upload without
-        committing Source, Asset, or usage changes. Valid retries return 204 without
-        duplicate side effects. Retry network errors, 429, and 5xx responses with
-        bounded backoff.
+        committing Source, Asset, or usage changes. Returns the completed Upload's id
+        with the created source_id and, when requested, asset_id. Valid retries return
+        the same response without duplicate side effects. Retry network errors, 429, and
+        5xx responses with bounded backoff.
 
         Args:
           parts: All uploaded parts in ascending part_number order, with the ETags returned by
@@ -643,7 +645,6 @@ class AsyncUploadsResource(AsyncAPIResource):
         """
         if not token:
             raise ValueError(f"Expected a non-empty value for `token` but received {token!r}")
-        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return await self._post(
             path_template("/uploads/completion/{token}", token=token),
             body=await async_maybe_transform({"parts": parts}, upload_complete_params.UploadCompleteParams),
@@ -654,7 +655,7 @@ class AsyncUploadsResource(AsyncAPIResource):
                 timeout=timeout,
                 security={},
             ),
-            cast_to=NoneType,
+            cast_to=UploadCompleteResponse,
         )
 
 
