@@ -24,8 +24,9 @@ class AnalyticsConnection(BaseModel):
     default_for_dashboard: bool
     """
     DefaultForDashboard selects this connection for Chunkify dashboard players,
-    public previews, the playground and newly generated snippets. It does not change
-    existing external players. At most one connection per project is selected.
+    public previews, the Player page and newly generated snippets. It does not
+    change existing external players. At most one connection per project is
+    selected.
     """
 
     endpoint: str
