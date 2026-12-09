@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.3](https://github.com/chunkifydev/chunkify-python/compare/v1.0.2...v1.0.3) (2026-12-02)
+
+
+### Chores
+
+* sync OpenAPI schema from Chunkify v4.3.0 ([c894e57](https://github.com/chunkifydev/chunkify-python/commit/c894e57936403c77c5278e3fc4c705a3e444fce1))
+
 ## [1.0.2](https://github.com/chunkifydev/chunkify-python/compare/v1.0.1...v1.0.2) (2026-11-27)
 
 
