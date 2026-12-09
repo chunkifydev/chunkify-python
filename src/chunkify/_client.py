@@ -51,6 +51,7 @@ if TYPE_CHECKING:
         workflows,
         thumbnails,
         transcodings,
+        upload_links,
         notifications,
     )
     from .resources.files import FilesResource, AsyncFilesResource
@@ -64,6 +65,7 @@ if TYPE_CHECKING:
     from .resources.jobs.jobs import JobsResource, AsyncJobsResource
     from .resources.thumbnails import ThumbnailsResource, AsyncThumbnailsResource
     from .resources.transcodings import TranscodingsResource, AsyncTranscodingsResource
+    from .resources.upload_links import UploadLinksResource, AsyncUploadLinksResource
     from .resources.assets.assets import AssetsResource, AsyncAssetsResource
     from .resources.notifications import NotificationsResource, AsyncNotificationsResource
     from .resources.projects.projects import ProjectsResource, AsyncProjectsResource
@@ -228,6 +230,12 @@ class Chunkify(SyncAPIClient):
         from .resources.transcodings import TranscodingsResource
 
         return TranscodingsResource(self)
+
+    @cached_property
+    def upload_links(self) -> UploadLinksResource:
+        from .resources.upload_links import UploadLinksResource
+
+        return UploadLinksResource(self)
 
     @cached_property
     def uploads(self) -> UploadsResource:
@@ -532,6 +540,12 @@ class AsyncChunkify(AsyncAPIClient):
         return AsyncTranscodingsResource(self)
 
     @cached_property
+    def upload_links(self) -> AsyncUploadLinksResource:
+        from .resources.upload_links import AsyncUploadLinksResource
+
+        return AsyncUploadLinksResource(self)
+
+    @cached_property
     def uploads(self) -> AsyncUploadsResource:
         from .resources.uploads import AsyncUploadsResource
 
@@ -765,6 +779,12 @@ class ChunkifyWithRawResponse:
         return TranscodingsResourceWithRawResponse(self._client.transcodings)
 
     @cached_property
+    def upload_links(self) -> upload_links.UploadLinksResourceWithRawResponse:
+        from .resources.upload_links import UploadLinksResourceWithRawResponse
+
+        return UploadLinksResourceWithRawResponse(self._client.upload_links)
+
+    @cached_property
     def uploads(self) -> uploads.UploadsResourceWithRawResponse:
         from .resources.uploads import UploadsResourceWithRawResponse
 
@@ -861,6 +881,12 @@ class AsyncChunkifyWithRawResponse:
         from .resources.transcodings import AsyncTranscodingsResourceWithRawResponse
 
         return AsyncTranscodingsResourceWithRawResponse(self._client.transcodings)
+
+    @cached_property
+    def upload_links(self) -> upload_links.AsyncUploadLinksResourceWithRawResponse:
+        from .resources.upload_links import AsyncUploadLinksResourceWithRawResponse
+
+        return AsyncUploadLinksResourceWithRawResponse(self._client.upload_links)
 
     @cached_property
     def uploads(self) -> uploads.AsyncUploadsResourceWithRawResponse:
@@ -961,6 +987,12 @@ class ChunkifyWithStreamedResponse:
         return TranscodingsResourceWithStreamingResponse(self._client.transcodings)
 
     @cached_property
+    def upload_links(self) -> upload_links.UploadLinksResourceWithStreamingResponse:
+        from .resources.upload_links import UploadLinksResourceWithStreamingResponse
+
+        return UploadLinksResourceWithStreamingResponse(self._client.upload_links)
+
+    @cached_property
     def uploads(self) -> uploads.UploadsResourceWithStreamingResponse:
         from .resources.uploads import UploadsResourceWithStreamingResponse
 
@@ -1057,6 +1089,12 @@ class AsyncChunkifyWithStreamedResponse:
         from .resources.transcodings import AsyncTranscodingsResourceWithStreamingResponse
 
         return AsyncTranscodingsResourceWithStreamingResponse(self._client.transcodings)
+
+    @cached_property
+    def upload_links(self) -> upload_links.AsyncUploadLinksResourceWithStreamingResponse:
+        from .resources.upload_links import AsyncUploadLinksResourceWithStreamingResponse
+
+        return AsyncUploadLinksResourceWithStreamingResponse(self._client.upload_links)
 
     @cached_property
     def uploads(self) -> uploads.AsyncUploadsResourceWithStreamingResponse:

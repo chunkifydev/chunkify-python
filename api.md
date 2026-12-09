@@ -437,6 +437,22 @@ Methods:
 - <code title="delete /transcodings/{transcodingId}">client.transcodings.<a href="./src/chunkify/resources/transcodings.py">delete</a>(transcoding_id, \*\*<a href="src/chunkify/types/transcoding_delete_params.py">params</a>) -> None</code>
 - <code title="post /transcodings/{transcodingId}/cancel">client.transcodings.<a href="./src/chunkify/resources/transcodings.py">cancel</a>(transcoding_id) -> None</code>
 
+# UploadLinks
+
+Types:
+
+```python
+from chunkify.types import UploadLink
+```
+
+Methods:
+
+- <code title="post /upload-links">client.upload_links.<a href="./src/chunkify/resources/upload_links.py">create</a>(\*\*<a href="src/chunkify/types/upload_link_create_params.py">params</a>) -> <a href="./src/chunkify/types/upload_link.py">UploadLink</a></code>
+- <code title="get /upload-links/{uploadLinkId}">client.upload_links.<a href="./src/chunkify/resources/upload_links.py">retrieve</a>(upload_link_id) -> <a href="./src/chunkify/types/upload_link.py">UploadLink</a></code>
+- <code title="patch /upload-links/{uploadLinkId}">client.upload_links.<a href="./src/chunkify/resources/upload_links.py">update</a>(upload_link_id, \*\*<a href="src/chunkify/types/upload_link_update_params.py">params</a>) -> None</code>
+- <code title="get /upload-links">client.upload_links.<a href="./src/chunkify/resources/upload_links.py">list</a>(\*\*<a href="src/chunkify/types/upload_link_list_params.py">params</a>) -> <a href="./src/chunkify/types/upload_link.py">SyncPaginatedResults[UploadLink]</a></code>
+- <code title="delete /upload-links/{uploadLinkId}">client.upload_links.<a href="./src/chunkify/resources/upload_links.py">delete</a>(upload_link_id) -> None</code>
+
 # Uploads
 
 Types:
