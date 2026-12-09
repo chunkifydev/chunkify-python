@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/chunkifydev/chunkify-python/compare/v1.0.3...v1.1.0) (2026-12-09)
+
+
+### Features
+
+* sync OpenAPI schema from Chunkify v4.9.0 (upload links) ([d5e0658](https://github.com/chunkifydev/chunkify-python/commit/d5e0658f13e999a8aa81aacb87cd4f8e5f6a1c75))
+
 ## [1.0.3](https://github.com/chunkifydev/chunkify-python/compare/v1.0.2...v1.0.3) (2026-12-02)
 
 
