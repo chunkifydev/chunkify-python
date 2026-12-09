@@ -4,4 +4,4 @@ from typing_extensions import Literal, TypeAlias
 
 __all__ = ["CreatedVia"]
 
-CreatedVia: TypeAlias = Literal["api", "dashboard", "mcp", "workflow"]
+CreatedVia: TypeAlias = Literal["api", "dashboard", "mcp", "workflow", "upload_link"]
