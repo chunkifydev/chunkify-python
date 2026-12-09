@@ -193,6 +193,7 @@ class TestAssets:
             source_id="x",
             status="preparing",
             storage_id="storage_id",
+            upload_link_id="x",
         )
         assert_matches_type(SyncPaginatedResults[Asset], asset, path=["response"])
 
@@ -448,6 +449,7 @@ class TestAsyncAssets:
             source_id="x",
             status="preparing",
             storage_id="storage_id",
+            upload_link_id="x",
         )
         assert_matches_type(AsyncPaginatedResults[Asset], asset, path=["response"])
 
