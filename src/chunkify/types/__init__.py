@@ -38,6 +38,7 @@ from .job_storage import JobStorage as JobStorage
 from .storage_aws import StorageAws as StorageAws
 from .token_scope import TokenScope as TokenScope
 from .transcoding import Transcoding as Transcoding
+from .upload_link import UploadLink as UploadLink
 from .asset_poster import AssetPoster as AssetPoster
 from .asset_status import AssetStatus as AssetStatus
 from .notification import Notification as Notification
@@ -168,6 +169,7 @@ from .player_watermark_params import PlayerWatermarkParams as PlayerWatermarkPar
 from .thumbnail_create_params import ThumbnailCreateParams as ThumbnailCreateParams
 from .thumbnail_delete_params import ThumbnailDeleteParams as ThumbnailDeleteParams
 from .transcoding_list_params import TranscodingListParams as TranscodingListParams
+from .upload_link_list_params import UploadLinkListParams as UploadLinkListParams
 from .workflow_caption_action import WorkflowCaptionAction as WorkflowCaptionAction
 from .workflow_caption_params import WorkflowCaptionParams as WorkflowCaptionParams
 from .workflow_output_binding import WorkflowOutputBinding as WorkflowOutputBinding
@@ -188,6 +190,8 @@ from .transcoding_create_params import TranscodingCreateParams as TranscodingCre
 from .transcoding_delete_params import TranscodingDeleteParams as TranscodingDeleteParams
 from .transcoding_m4a_aac_param import TranscodingM4aAacParam as TranscodingM4aAacParam
 from .transcoding_mp4_av1_param import TranscodingMP4Av1Param as TranscodingMP4Av1Param
+from .upload_link_create_params import UploadLinkCreateParams as UploadLinkCreateParams
+from .upload_link_update_params import UploadLinkUpdateParams as UploadLinkUpdateParams
 from .workflow_thumbnail_action import WorkflowThumbnailAction as WorkflowThumbnailAction
 from .workflow_thumbnail_params import WorkflowThumbnailParams as WorkflowThumbnailParams
 from .metrics_usage_transcodings import MetricsUsageTranscodings as MetricsUsageTranscodings

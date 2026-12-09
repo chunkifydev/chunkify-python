@@ -285,6 +285,7 @@ class AssetsResource(SyncAPIResource):
         source_id: str | Omit = omit,
         status: AssetStatus | Omit = omit,
         storage_id: str | Omit = omit,
+        upload_link_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -314,6 +315,8 @@ class AssetsResource(SyncAPIResource):
 
           storage_id: Filter by output Storage ID.
 
+          upload_link_id: Filter Assets created through this upload link.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -340,6 +343,7 @@ class AssetsResource(SyncAPIResource):
                         "source_id": source_id,
                         "status": status,
                         "storage_id": storage_id,
+                        "upload_link_id": upload_link_id,
                     },
                     asset_list_params.AssetListParams,
                 ),
@@ -631,6 +635,7 @@ class AsyncAssetsResource(AsyncAPIResource):
         source_id: str | Omit = omit,
         status: AssetStatus | Omit = omit,
         storage_id: str | Omit = omit,
+        upload_link_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -660,6 +665,8 @@ class AsyncAssetsResource(AsyncAPIResource):
 
           storage_id: Filter by output Storage ID.
 
+          upload_link_id: Filter Assets created through this upload link.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -686,6 +693,7 @@ class AsyncAssetsResource(AsyncAPIResource):
                         "source_id": source_id,
                         "status": status,
                         "storage_id": storage_id,
+                        "upload_link_id": upload_link_id,
                     },
                     asset_list_params.AssetListParams,
                 ),

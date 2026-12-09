@@ -191,6 +191,7 @@ class UploadsResource(SyncAPIResource):
         source_id: str | Omit = omit,
         status: Literal["waiting", "completed", "failed", "expired"] | Omit = omit,
         storage_id: str | Omit = omit,
+        upload_link_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -219,6 +220,8 @@ class UploadsResource(SyncAPIResource):
 
           storage_id: Filter by input Storage ID.
 
+          upload_link_id: Filter Uploads started through this upload link.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -245,6 +248,7 @@ class UploadsResource(SyncAPIResource):
                         "source_id": source_id,
                         "status": status,
                         "storage_id": storage_id,
+                        "upload_link_id": upload_link_id,
                     },
                     upload_list_params.UploadListParams,
                 ),
@@ -506,6 +510,7 @@ class AsyncUploadsResource(AsyncAPIResource):
         source_id: str | Omit = omit,
         status: Literal["waiting", "completed", "failed", "expired"] | Omit = omit,
         storage_id: str | Omit = omit,
+        upload_link_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -534,6 +539,8 @@ class AsyncUploadsResource(AsyncAPIResource):
 
           storage_id: Filter by input Storage ID.
 
+          upload_link_id: Filter Uploads started through this upload link.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -560,6 +567,7 @@ class AsyncUploadsResource(AsyncAPIResource):
                         "source_id": source_id,
                         "status": status,
                         "storage_id": storage_id,
+                        "upload_link_id": upload_link_id,
                     },
                     upload_list_params.UploadListParams,
                 ),
