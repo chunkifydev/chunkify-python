@@ -103,8 +103,9 @@ class Asset(BaseModel):
     created_via: Optional[CreatedVia] = None
     """
     CreatedVia specifies how the resource was created: api for API requests,
-    dashboard for the Chunkify dashboard, mcp for MCP clients, and workflow for
-    Workflow actions. Omitted when the creator is unknown.
+    dashboard for the Chunkify dashboard, mcp for MCP clients, workflow for Workflow
+    actions, and upload_link for public uploads through an upload link. Omitted when
+    the creator is unknown.
     """
 
     error: Optional[AssetError] = None
@@ -151,4 +152,12 @@ class Asset(BaseModel):
     """Timeline thumbnails.
 
     The WebVTT file maps video timestamps to image URLs and crop coordinates.
+    """
+
+    upload_link_id: Optional[str] = None
+    """
+    UploadLinkId specifies the upload link the video was uploaded through, such as
+    from a video field in a website form. Compare it with your link's ID to check
+    that a submitted Asset ID came from your form. Omitted for Assets created any
+    other way, and after the link is deleted.
     """

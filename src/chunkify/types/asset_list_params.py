@@ -40,6 +40,9 @@ class AssetListParams(TypedDict, total=False):
     storage_id: str
     """Filter by output Storage ID."""
 
+    upload_link_id: str
+    """Filter Assets created through this upload link."""
+
 
 class Created(TypedDict, total=False):
     gte: int
