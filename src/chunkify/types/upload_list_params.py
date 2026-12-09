@@ -36,6 +36,9 @@ class UploadListParams(TypedDict, total=False):
     storage_id: str
     """Filter by input Storage ID."""
 
+    upload_link_id: str
+    """Filter Uploads started through this upload link."""
+
 
 class Created(TypedDict, total=False):
     gte: int

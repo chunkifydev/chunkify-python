@@ -133,6 +133,7 @@ class TestUploads:
             source_id="source_id",
             status="waiting",
             storage_id="x",
+            upload_link_id="x",
         )
         assert_matches_type(SyncPaginatedResults[Upload], upload, path=["response"])
 
@@ -374,6 +375,7 @@ class TestAsyncUploads:
             source_id="source_id",
             status="waiting",
             storage_id="x",
+            upload_link_id="x",
         )
         assert_matches_type(AsyncPaginatedResults[Upload], upload, path=["response"])
 
