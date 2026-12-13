@@ -14,19 +14,21 @@ class TranscodingM4aAacParam(TypedDict, total=False):
     audio_bitrate: int
     """AudioBitrate specifies the output audio bitrate in bits per second.
 
-    Defaults to 128000.
+    Defaults to 128000. Ignored when the source has no audio.
     """
 
     audio_samplerate: Literal[8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000]
     """AudioSamplerate specifies the output sample rate in Hz.
 
-    Defaults to 48000. WebM Opus audio uses 48000.
+    Defaults to 48000. WebM Opus audio uses 48000. Ignored when the source has no
+    audio.
     """
 
     channels: Literal[1, 2, 6, 8]
     """Channels specifies the output channel count.
 
-    Defaults to stereo. Six channels means 5.1; eight means 7.1.
+    Defaults to stereo. Six channels means 5.1; eight means 7.1. Ignored when the
+    source has no audio.
     """
 
     duration: float
