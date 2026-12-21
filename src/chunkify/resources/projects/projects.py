@@ -113,7 +113,8 @@ class ProjectsResource(SyncAPIResource):
     ) -> Project:
         """
         Retrieve a Project in your team by its ID, including its name, slug, default
-        Storage, Asset defaults, and default Workflow.
+        Storage, Asset defaults, and default Workflow. A Project token can read only its
+        own Project.
 
         Args:
           extra_headers: Send extra headers
@@ -134,7 +135,6 @@ class ProjectsResource(SyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 post_parser=DataWrapper[Project]._unwrapper,
-                security={"team_access_token": True},
             ),
             cast_to=cast(Type[Project], DataWrapper[Project]),
         )
@@ -219,16 +219,13 @@ class ProjectsResource(SyncAPIResource):
     ) -> ProjectListResponse:
         """
         List the Projects in the team that owns the access token, with each Project's
-        name, slug, default Storage, and Asset defaults.
+        name, slug, default Storage, and Asset defaults. With a Project token, the list
+        contains only that token's Project.
         """
         return self._get(
             "/projects",
             options=make_request_options(
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                security={"team_access_token": True},
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=ProjectListResponse,
         )
@@ -353,7 +350,8 @@ class AsyncProjectsResource(AsyncAPIResource):
     ) -> Project:
         """
         Retrieve a Project in your team by its ID, including its name, slug, default
-        Storage, Asset defaults, and default Workflow.
+        Storage, Asset defaults, and default Workflow. A Project token can read only its
+        own Project.
 
         Args:
           extra_headers: Send extra headers
@@ -374,7 +372,6 @@ class AsyncProjectsResource(AsyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 post_parser=DataWrapper[Project]._unwrapper,
-                security={"team_access_token": True},
             ),
             cast_to=cast(Type[Project], DataWrapper[Project]),
         )
@@ -459,16 +456,13 @@ class AsyncProjectsResource(AsyncAPIResource):
     ) -> ProjectListResponse:
         """
         List the Projects in the team that owns the access token, with each Project's
-        name, slug, default Storage, and Asset defaults.
+        name, slug, default Storage, and Asset defaults. With a Project token, the list
+        contains only that token's Project.
         """
         return await self._get(
             "/projects",
             options=make_request_options(
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                security={"team_access_token": True},
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=ProjectListResponse,
         )
